@@ -28,7 +28,9 @@ __pycache__/
 /mkosi/mkosi.crt
 /mkosi.tools/
 /mkosi.tools.manifest
-/mkosi/mkosi.local.conf
+/mkosi/**/mkosi.local/
+/mkosi/**/mkosi.local.conf
+/mkosi/**/mkosi.local.conf.d/
 /tags
 .dir-locals-2.el
 .vscode/
