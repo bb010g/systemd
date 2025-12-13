@@ -4207,6 +4207,34 @@ int manager_client_environment_modify(
         return 0;
 }
 
+int manager_get_transient_environment(Manager *m, char ***ret) {
+        char **l;
+
+        assert(m);
+        assert(ret);
+
+        l = strv_copy(m->transient_environment);
+        if (!l)
+                return -ENOMEM;
+
+        *ret = l;
+        return 0;
+}
+
+int manager_get_client_environment(Manager *m, char ***ret) {
+        char **l;
+
+        assert(m);
+        assert(ret);
+
+        l = strv_copy(m->client_environment);
+        if (!l)
+                return -ENOMEM;
+
+        *ret = l;
+        return 0;
+}
+
 int manager_get_effective_environment(Manager *m, char ***ret) {
         char **l;
 

@@ -557,6 +557,8 @@ int manager_setup_memory_pressure_event_source(Manager *m);
 int manager_default_environment(Manager *m);
 int manager_transient_environment_add(Manager *m, char **plus);
 int manager_client_environment_modify(Manager *m, char **minus, char **plus);
+int manager_get_transient_environment(Manager *m, char ***ret);
+int manager_get_client_environment(Manager *m, char ***ret);
 int manager_get_effective_environment(Manager *m, char ***ret);
 
 int manager_set_unit_defaults(Manager *m, const UnitDefaults *defaults);
