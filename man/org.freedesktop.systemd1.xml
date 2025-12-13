@@ -416,6 +416,10 @@ node /org/freedesktop/systemd1 {
       readonly d Progress = ...;
       @org.freedesktop.DBus.Property.EmitsChangedSignal("false")
       readonly as Environment = ['...', ...];
+      @org.freedesktop.DBus.Property.EmitsChangedSignal("false")
+      readonly as TransientEnvironment = ['...', ...];
+      @org.freedesktop.DBus.Property.EmitsChangedSignal("false")
+      readonly as ClientEnvironment = ['...', ...];
       @org.freedesktop.DBus.Property.EmitsChangedSignal("const")
       readonly b ConfirmSpawn = ...;
       @org.freedesktop.DBus.Property.EmitsChangedSignal("false")
@@ -1106,6 +1110,10 @@ node /org/freedesktop/systemd1 {
     <variablelist class="dbus-property" generated="True" extra-ref="Progress"/>
 
     <variablelist class="dbus-property" generated="True" extra-ref="Environment"/>
+
+    <variablelist class="dbus-property" generated="True" extra-ref="TransientEnvironment"/>
+
+    <variablelist class="dbus-property" generated="True" extra-ref="ClientEnvironment"/>
 
     <variablelist class="dbus-property" generated="True" extra-ref="ConfirmSpawn"/>
 
@@ -1816,6 +1824,20 @@ node /org/freedesktop/systemd1 {
 
       <para><varname>Environment</varname> encodes the environment block passed to all executed services. It
       may be altered with bus calls such as <function>SetEnvironment()</function> (see above).</para>
+
+      <para><varname>TransientEnvironment</varname> encodes the transient environment block that is reverted
+      to when environment variables are unset using bus calls such as <function>UnsetEnvironment()</function>.
+      Environment variables listed here are, in <varname>Environment</varname>, overridden by environment
+      variables listed in <varname>TransientEnvironment</varname>. It may be altered with environment
+      generators described in
+      <citerefentry><refentrytitle>systemd.environment-generator</refentrytitle><manvolnum>7</manvolnum></citerefentry>.</para>
+
+      <para><varname>ClientEnvironment</varname> encodes the client environment block that is altered by bus
+      calls such as <function>SetEnvironment()</function> and <function>UnsetEnvironment()</function>.
+      Environment variables listed here do, in <varname>Environment</varname>, override environment variables
+      listed in <varname>TransientEnvironment</varname>. It will not be altered by environment generators
+      described in
+      <citerefentry><refentrytitle>systemd.environment-generator</refentrytitle><manvolnum>7</manvolnum></citerefentry>.</para>
 
       <para><varname>ShowStatus</varname> encodes systemd's current policy for displaying status messages
       during bootup and shutdown. Its value can be any valid value for the
@@ -12373,6 +12395,8 @@ $ gdbus introspect --system --dest org.freedesktop.systemd1 \
       <varname>ShutdownStartTimestampMonotonic</varname>, and
       <varname>SoftRebootsCount</varname> were added in version 256.</para>
       <para><varname>DefaultRestrictSUIDSGID</varname>,
+      <varname>ClientEnvironment</varname>,
+      <varname>TransientEnvironment</varname>,
       <function>RemoveSubgroupFromUnit()</function>, and
       <function>KillUnitSubgroup()</function> were added in version 258.</para>
     </refsect2>
