@@ -1918,6 +1918,9 @@ static int method_set_environment(sd_bus_message *message, void *userdata, sd_bu
         if (r == 0)
                 return 1; /* No authorization for now, but the async polkit stuff will call us again when it has it */
 
+        /* Write a log message noting the unit or process who requested the SetEnvironment() */
+        log_caller(message, m, "SetEnvironment");
+
         r = manager_client_environment_modify(m, NULL, plus);
         if (r < 0)
                 return r;
@@ -1949,6 +1952,9 @@ static int method_unset_environment(sd_bus_message *message, void *userdata, sd_
                 return r;
         if (r == 0)
                 return 1; /* No authorization for now, but the async polkit stuff will call us again when it has it */
+
+        /* Write a log message noting the unit or process who requested the UnsetEnvironment() */
+        log_caller(message, m, "UnsetEnvironment");
 
         r = manager_client_environment_modify(m, minus, NULL);
         if (r < 0)
@@ -1988,6 +1994,9 @@ static int method_unset_and_set_environment(sd_bus_message *message, void *userd
                 return r;
         if (r == 0)
                 return 1; /* No authorization for now, but the async polkit stuff will call us again when it has it */
+
+        /* Write a log message noting the unit or process who requested the UnsetAndSetEnvironment() */
+        log_caller(message, m, "UnsetAndSetEnvironment");
 
         r = manager_client_environment_modify(m, minus, plus);
         if (r < 0)

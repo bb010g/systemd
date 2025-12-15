@@ -4177,6 +4177,35 @@ int manager_client_environment_modify(
 
         l = m->client_environment;
 
+        if (log_get_max_level() >= LOG_PRI(LOG_DEBUG)) {
+                _cleanup_free_ char *minus_text = NULL;
+                _cleanup_free_ char *plus_text = NULL;
+                int log_r;
+                {
+                        _cleanup_(sd_json_variant_unrefp) sd_json_variant *minus_v = NULL;
+                        log_r = sd_json_variant_new_array_strv(&minus_v, minus);
+                        if (log_r >= 0) {
+                                log_r = sd_json_variant_format(minus_v, SD_JSON_FORMAT_CENSOR_SENSITIVE, &minus_text);
+                        }
+                }
+                if (log_r < 0) {
+                        log_error_errno(log_r, "Failed to format unset environment: %m");
+                } else {
+                        {
+                                _cleanup_(sd_json_variant_unrefp) sd_json_variant *plus_v = NULL;
+                                log_r = sd_json_variant_new_array_strv(&plus_v, plus);
+                                if (log_r >= 0) {
+                                        log_r = sd_json_variant_format(plus_v, SD_JSON_FORMAT_CENSOR_SENSITIVE, &plus_text);
+                                }
+                        }
+                        if (log_r < 0) {
+                                log_error_errno(log_r, "Failed to format set environment: %m");
+                        } else {
+                                log_debug("Modifying manager environment: Unset=%s Set=%s", minus_text, plus_text);
+                        }
+                }
+        }
+
         if (!strv_isempty(minus)) {
                 a = strv_env_delete(l, 1, minus);
                 if (!a)
