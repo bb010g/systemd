@@ -139,13 +139,13 @@ TEST(deserialize_environment) {
 
         assert_se(env = strv_new("A=1"));
 
-        assert_se(deserialize_environment("B=2", &env) >= 0);
-        assert_se(deserialize_environment("FOO%%=a\\177b\\nc\\td e", &env) >= 0);
+        assert_se(deserialize_environment("B=2", &env, /* list_name= */ NULL) >= 0);
+        assert_se(deserialize_environment("FOO%%=a\\177b\\nc\\td e", &env, /* list_name= */ NULL) >= 0);
 
         assert_se(strv_equal(env, STRV_MAKE("A=1", "B=2", "FOO%%=a\177b\nc\td e")));
 
-        assert_se(deserialize_environment("foo\\", &env) < 0);
-        assert_se(deserialize_environment("bar\\_baz", &env) < 0);
+        assert_se(deserialize_environment("foo\\", &env, /* list_name= */ NULL) < 0);
+        assert_se(deserialize_environment("bar\\_baz", &env, /* list_name= */ NULL) < 0);
 }
 
 TEST(serialize_environment) {
@@ -182,7 +182,7 @@ TEST(serialize_environment) {
 
                 assert_se(startswith(l, "env="));
 
-                r = deserialize_environment(l+4, &env2);
+                r = deserialize_environment(l+4, &env2, /* list_name= */ NULL);
                 assert_se(r >= 0);
         }
         assert_se(feof(f));

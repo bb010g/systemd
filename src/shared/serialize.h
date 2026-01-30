@@ -31,7 +31,7 @@ int deserialize_fd(FDSet *fds, const char *value);
 int deserialize_fd_many(FDSet *fds, const char *value, size_t n, int *ret);
 int deserialize_usec(const char *value, usec_t *ret);
 int deserialize_dual_timestamp(const char *value, dual_timestamp *ret);
-int deserialize_environment(const char *value, char ***environment);
+int deserialize_environment(const char *value, char ***environment, const char *list_name);
 int deserialize_strv(const char *value, char ***l);
 int deserialize_pidref(FDSet *fds, const char *value, PidRef *ret);
 void deserialize_ratelimit(RateLimit *rl, const char *name, const char *value);

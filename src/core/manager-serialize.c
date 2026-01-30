@@ -432,7 +432,7 @@ int manager_deserialize(Manager *m, FILE *f, FDSet *fds) {
                                 return r;
 
                 } else if ((val = startswith(l, "env="))) {
-                        r = deserialize_environment(val, &m->client_environment);
+                        r = deserialize_environment(val, &m->client_environment, /* list_name= */ NULL);
                         if (r < 0)
                                 log_notice_errno(r, "Failed to parse environment entry: \"%s\", ignoring: %m", val);
 

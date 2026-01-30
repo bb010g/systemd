@@ -366,6 +366,8 @@ static int gather_environment_generate(int fd, void *arg) {
 
                 if (setenv(*x, *y, /* overwrite = */ true) < 0)
                         return -errno;
+
+                log_debug("Generated transient environment variable: %s=%s", *x, *y);
         }
 
         return 0;
@@ -430,7 +432,7 @@ static int gather_environment_consume(int fd, void *arg) {
                         continue;
                 }
 
-                r = deserialize_environment(v, env);
+                r = deserialize_environment(v, env, "manager transient");
                 if (r < 0)
                         RET_GATHER(ret, log_debug_errno(r, "Failed to deserialize line \"%s\": %m", line));
         }

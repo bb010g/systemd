@@ -482,7 +482,7 @@ int deserialize_dual_timestamp(const char *value, dual_timestamp *ret) {
         return 0;
 }
 
-int deserialize_environment(const char *value, char ***list) {
+int deserialize_environment(const char *value, char ***list, const char *list_name) {
         _cleanup_free_ char *unescaped = NULL;
         ssize_t l;
         int r;
@@ -495,6 +495,9 @@ int deserialize_environment(const char *value, char ***list) {
         l = cunescape(value, 0, &unescaped);
         if (l < 0)
                 return log_error_errno(l, "Failed to unescape: %m");
+
+        if (list_name)
+                log_debug("Appending %s environment variable: %s", list_name, unescaped);
 
         r = strv_env_replace_consume(list, TAKE_PTR(unescaped));
         if (r < 0)
